@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070D18">
+  <meta name="description" content="Explore SnapLab camera rentals. View camera models, compare rental options and book directly through WhatsApp.">
+  <title>SnapLab | Camera Rental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #10060c;
+      --wine: #2a0917;
+      --wine-2: #4a1025;
+      --gold: #f5c879;
+      --gold-bright: #ffe3a1;
+      --text: #fff9f4;
+      --muted: #c7b4bd;
+      --line: rgba(255, 218, 187, .24);
+      --green: #20c968;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(126, 16, 53, .48), transparent 34rem),
+        radial-gradient(ellipse at 92% 22%, rgba(104, 34, 42, .25), transparent 30rem),
+        radial-gradient(ellipse at 50% 75%, rgba(75, 12, 36, .28), transparent 38rem),
+        linear-gradient(150deg, #1b0711 0%, #10060c 52%, #08060a 100%);
+      overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; pointer-events: none; z-index: -1;
+      border: 1px solid rgba(255, 220, 185, .09); border-radius: 50%;
+      filter: blur(.2px);
+    }
+    body::before { width: 310px; height: 310px; left: -205px; top: 18%; box-shadow: inset 0 0 60px rgba(255,255,255,.035), 0 0 80px rgba(130,20,60,.08); }
+    body::after { width: 420px; height: 420px; right: -310px; bottom: 4%; box-shadow: inset 0 0 80px rgba(255,255,255,.04); }
+    button, input, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .page { width: min(100% - 34px, 760px); margin: 0 auto; padding: 20px 0 36px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand-small { display:flex; align-items:center; gap:9px; font:800 19px Manrope,sans-serif; letter-spacing:-.8px; }
+    .brand-mark { width:36px; height:36px; display:grid; place-items:center; border:1.5px solid #f7e7df; border-radius:11px; background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.015)); box-shadow:0 0 22px rgba(255,206,143,.12),inset 0 1px rgba(255,255,255,.22); }
+    .brand-mark svg { width:25px;height:25px; }
+    .rates-btn { display:flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;border:1px solid rgba(255,216,157,.42);background:rgba(255,255,255,.055);color:#fff5e7;font-weight:700;font-size:13px;box-shadow:inset 0 1px rgba(255,255,255,.08); }
+    .rates-btn svg { width:17px;height:17px;color:var(--gold); }
+    .hero { text-align:center;padding:42px 0 28px; }
+    .hero-logo { display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:13px; }
+    .hero-logo .brand-mark { width:62px;height:62px;border-radius:17px; }
+    .hero-logo .brand-mark svg { width:43px;height:43px; }
+    /* Metallic gold lettering inspired by the supplied GOLD reference */
+    .gold-metal {
+      background:
+        linear-gradient(180deg,
+          #fff8d8 0%,
+          #f7e6a6 12%,
+          #bd8730 24%,
+          #fff2b4 38%,
+          #d6a443 51%,
+          #8c5a19 63%,
+          #f5d77c 77%,
+          #fff4c5 88%,
+          #a96f22 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent !important;
+      -webkit-text-stroke: .45px rgba(255,231,165,.55);
+      text-shadow:
+        0 1px 0 rgba(255,247,207,.45),
+        0 2px 0 rgba(104,61,16,.55),
+        0 4px 8px rgba(0,0,0,.55),
+        0 0 18px rgba(244,190,83,.22);
+      filter: drop-shadow(0 0 8px rgba(232,177,75,.16));
+    }
+    .hero-wordmark {
+      font:700 clamp(40px,9vw,62px)/1 Georgia,"Times New Roman",serif;
+      letter-spacing:-2.2px;
+      transform:scaleY(1.04);
+    }
+    .brand-small > span:last-child {
+      color:#f5d88d;
+      text-shadow:0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(0,0,0,.6),0 0 12px rgba(238,184,82,.18);
+    }
+    .hero h1 span { 
+      background:linear-gradient(180deg,#fff5c9 0%,#e7c16c 25%,#a96e24 48%,#ffe9a0 65%,#c18b34 82%,#fff0bb 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-stroke:.35px rgba(255,231,165,.45);
+      text-shadow:0 2px 0 rgba(93,54,13,.55),0 5px 12px rgba(0,0,0,.55),0 0 17px rgba(239,185,83,.2);
+    }
+    .tagline h2 span {
+      background:linear-gradient(180deg,#fff3c0 0%,#d8a64b 35%,#fff0b0 53%,#a66a22 78%,#f5d98e 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 2px 5px rgba(0,0,0,.45),0 0 14px rgba(240,185,82,.18);
+    }
+    .eyebrow { color:#d9c1c9;font-size:10px;font-weight:800;letter-spacing:.38em;text-transform:uppercase; }
+    .hero h1 { margin:28px 0 8px;font:800 clamp(37px,9vw,64px)/1.02 Manrope,sans-serif;letter-spacing:-2.8px; }
+    .hero h1 span { color:var(--gold); }
+    .hero p { margin:0 auto;color:var(--muted);font-size:15px;line-height:1.55;max-width:440px; }
+    .section-head { display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 15px; }
+    .section-head h2 { margin:0;font:800 20px Manrope,sans-serif;letter-spacing:-.6px; }
+    .section-head p { margin:4px 0 0;color:#bba8b0;font-size:12px; }
+    .camera-list { display:flex;flex-direction:column;gap:15px; }
+    .camera-card {
+      position:relative; isolation:isolate; overflow:visible;
+      border:1px solid rgba(255,198,165,.32); border-radius:25px;
+      background:linear-gradient(135deg,rgba(93,25,48,.46),rgba(18,8,15,.94) 62%);
+      box-shadow:0 12px 35px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.08);
+      transition:border-color .35s,box-shadow .35s,transform .35s;
+    }
+    .camera-card.is-open { border-color:rgba(255,205,119,.9);box-shadow:0 0 0 1px rgba(255,191,101,.14),0 0 34px rgba(245,155,65,.2),0 18px 45px rgba(0,0,0,.4); }
+    .card-toggle { display:block;width:100%;padding:0;border:0;border-radius:inherit;background:transparent;color:inherit;text-align:left;cursor:pointer; }
+    .envelope-visual { position:relative;height:142px;overflow:hidden;border-radius:24px 24px 0 0;background:
+      radial-gradient(ellipse at 50% 80%,rgba(255,181,105,.19),transparent 52%),
+      linear-gradient(145deg,rgba(112,39,58,.6),rgba(20,9,16,.72)); }
+    .envelope-visual::before { content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 35%,rgba(0,0,0,.18)); }
+    .envelope-flap { position:absolute;left:-2%;right:-2%;bottom:-1px;height:52px;z-index:2;clip-path:polygon(0 0,50% 100%,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(114,39,57,.95),rgba(35,10,22,.98));border-top:1px solid rgba(255,220,183,.5);filter:drop-shadow(0 -3px 8px rgba(255,173,111,.2)); }
+    .product-image {
+      position:absolute;z-index:3;left:50%;bottom:13px;transform:translateX(-50%) scale(.88);
+      width:min(72%,280px);height:150px;object-fit:contain;object-position:center bottom;
+      filter:drop-shadow(0 10px 12px rgba(0,0,0,.55));
+      transition:transform .55s cubic-bezier(.2,.8,.2,1),bottom .55s,width .55s,filter .55s;
+    }
+    .image-fallback { position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.12em;text-transform:uppercase; }
+    .image-fallback svg { width:42px;height:42px;opacity:.55; }
+    .card-label { position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px 17px;min-height:78px; }
+    .camera-brand { display:block;color:#d8c2c9;font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;margin-bottom:4px; }
+    .camera-name { display:block;font:800 clamp(19px,5vw,24px)/1.12 Manrope,sans-serif;letter-spacing:-.7px; }
+    .camera-variant { color:#d6c0c8;font-size:12px;margin-top:4px; }
+    .expand-icon { flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(255,218,190,.42);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.045);transition:transform .35s,border-color .35s,color .35s; }
+    .expand-icon svg { width:17px;height:17px; }
+    .card-details { display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease; }
+    .card-details-inner { overflow:hidden;min-height:0; }
+    .details-content { padding:0 17px 18px;opacity:0;transform:translateY(-8px);transition:opacity .3s .05s,transform .4s; }
+    .spec-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:3px 0 16px; }
+    .spec-item { display:flex;align-items:center;gap:9px;padding:10px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(0,0,0,.18);color:#e8dce0;font-size:11px;line-height:1.35; }
+    .spec-item svg { flex:0 0 19px;width:19px;height:19px;color:var(--gold); }
+    .description { color:#c9b7bf;font-size:12px;line-height:1.55;margin:0 0 14px; }
+    .price-book-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid rgba(255,220,190,.16); }
+    .price-caption { color:#cbb9c0;font-size:11px; }
+    .price-value { color:var(--gold);font:800 26px Manrope,sans-serif;letter-spacing:-1px;white-space:nowrap; }
+    .price-value small { font-size:12px;letter-spacing:0;color:#f3d79e; }
+    .book-btn { display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,#25df77,#0da94f);color:#042a16;font-size:12px;font-weight:800;box-shadow:0 7px 22px rgba(18,201,95,.22);white-space:nowrap; }
+    .book-btn svg { width:17px;height:17px; }
+    .booking-panel { display:none;margin-top:15px;padding:15px;border-radius:17px;border:1px solid rgba(255,214,165,.2);background:rgba(8,5,9,.5); }
+    .booking-panel.show { display:block;animation:rise .3s ease both; }
+    @keyframes rise { from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)} }
+    .form-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .field { display:flex;flex-direction:column;gap:6px;min-width:0; }
+    .field.full { grid-column:1/-1; }
+    .field label { color:#e9d9df;font-size:11px;font-weight:700; }
+    .field input,.field textarea { width:100%;min-width:0;border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:11px 12px;background:rgba(255,255,255,.055);color:#fff;font-size:13px;outline:none;color-scheme:dark; }
+    .field input:focus,.field textarea:focus { border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,200,121,.1); }
+    .field textarea { resize:vertical;min-height:65px; }
+    .estimate { display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0;padding:11px 12px;border-radius:11px;background:rgba(245,200,121,.09);font-size:12px;color:#e7d7dc; }
+    .estimate strong { color:var(--gold);font:800 18px Manrope,sans-serif; }
+    .whatsapp-submit { width:100%;padding:13px 15px;border:0;border-radius:12px;background:#20c968;color:#052b17;font-weight:800;font-size:13px;display:flex;justify-content:center;align-items:center;gap:9px; }
+    .whatsapp-submit svg { width:19px;height:19px; }
+    .is-open .envelope-visual { height:205px;overflow:visible;border-radius:24px 24px 0 0; }
+    .is-open .product-image { width:min(83%,350px);height:238px;bottom:18px;transform:translateX(-50%) scale(1.04);filter:drop-shadow(0 18px 18px rgba(0,0,0,.65)) drop-shadow(0 0 15px rgba(255,183,105,.17)); }
+    .is-open .envelope-flap { height:61px;background:linear-gradient(180deg,rgba(129,48,65,.97),rgba(39,10,24,1)); }
+    .is-open .expand-icon { transform:rotate(180deg);border-color:var(--gold);color:var(--gold); }
+    .is-open .card-details { grid-template-rows:1fr; }
+    .is-open .details-content { opacity:1;transform:translateY(0); }
+    .tagline { text-align:center;padding:38px 0 8px; }
+    .tagline h2 { margin:0;font:800 clamp(21px,5.5vw,30px) Manrope,sans-serif;letter-spacing:-1px; }
+    .tagline h2 span { color:var(--gold);font-family:Georgia,serif;font-style:italic;font-weight:600; }
+    .tagline p { margin:12px 0 0;color:#c7b5bd;font-size:12px;letter-spacing:.04em; }
+    .socials { display:flex;justify-content:center;gap:14px;margin:20px 0 0; }
+    .social-btn { width:48px;height:48px;border:1px solid rgba(255,215,190,.35);border-radius:50%;display:grid;place-items:center;color:white;background:rgba(255,255,255,.045);transition:transform .2s,border-color .2s; }
+    .social-btn:active { transform:scale(.94); }
+    .social-btn svg { width:21px;height:21px; }
+    .footer { text-align:center;color:#8f7a83;font-size:10px;margin-top:22px; }
+    .modal-backdrop { position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px); }
+    .modal-backdrop.show { display:flex; }
+    .modal { width:min(100%,440px);max-height:82vh;overflow:auto;padding:20px;border:1px solid rgba(255,211,157,.3);border-radius:22px;background:linear-gradient(145deg,#3b1021,#160910);box-shadow:0 24px 80px rgba(0,0,0,.55); }
+    .modal-head { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px; }
+    .modal-head h3 { margin:0;font:800 20px Manrope,sans-serif; }
+    .close-modal { width:34px;height:34px;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(255,255,255,.06);color:white;font-size:20px; }
+    .rate-line { display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px; }
+    .rate-line strong { color:var(--gold);white-space:nowrap; }
+    .modal-note { color:#bdaab2;font-size:11px;line-height:1.5;margin:14px 0 0; }
+    @media (min-width:700px) {
+      .page { padding-top:26px; }
+      .hero { padding:55px 0 38px; }
+      .envelope-visual { height:168px; }
+      .is-open .envelope-visual { height:245px; }
+      .is-open .product-image { height:285px; }
+      .details-content { padding-left:22px;padding-right:22px; }
+    }
+    @media (max-width:390px) {
+      .page { width:calc(100% - 24px); }
+      .hero { padding-top:34px; }
+      .hero-logo .brand-mark { width:51px;height:51px; }
+      .hero-logo .brand-mark svg { width:36px;height:36px; }
+      .hero-wordmark { letter-spacing:-2px; }
+      .envelope-visual { height:128px; }
+      .is-open .envelope-visual { height:185px; }
+      .is-open .product-image { height:215px; }
+      .card-label { padding:14px 14px; }
+      .price-book-row { align-items:flex-start;flex-direction:column; }
+      .book-btn { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important; }
+    }
+
+    /* =========================================================
+       SNAPLAB — PREMIUM BOUTIQUE VISUAL SYSTEM
+       Visual enhancement layer. Existing booking logic is kept.
+    ========================================================= */
+    :root {
+      --bg: #10070d;
+      --wine: #260b18;
+      --wine-2: #431426;
+      --gold: #e8bd70;
+      --gold-bright: #fff0c2;
+      --text: #fffaf2;
+      --muted: #cbbdc0;
+      --line: rgba(238, 202, 151, .22);
+      --green: #20c968;
+      --gold-shadow: rgba(190, 125, 47, .28);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% -9%, rgba(164, 91, 54, .20), transparent 31rem),
+        radial-gradient(ellipse at 0% 17%, rgba(115, 13, 48, .42), transparent 34rem),
+        radial-gradient(ellipse at 100% 46%, rgba(104, 43, 50, .19), transparent 30rem),
+        radial-gradient(ellipse at 50% 100%, rgba(111, 36, 55, .20), transparent 36rem),
+        linear-gradient(148deg, #210b16 0%, #130910 43%, #09070a 100%);
+      background-attachment: fixed;
+    }
+    body::before, body::after {
+      border-color: rgba(245, 211, 165, .075);
+      box-shadow: inset 0 0 85px rgba(255,255,255,.025), 0 0 100px rgba(153,57,65,.09);
+    }
+    body::before { width:390px;height:390px;left:-285px;top:12%; }
+    body::after { width:520px;height:520px;right:-390px;bottom:1%; }
+
+    .page {
+      width:min(100% - 30px, 790px);
+      padding-top:22px;
+      position:relative;
+    }
+    .topbar {
+      padding:10px 12px;
+      border:1px solid rgba(245,211,165,.13);
+      border-radius:20px;
+      background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+      box-shadow:0 12px 34px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.10);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+    .brand-small { color:#f4d89e;letter-spacing:-.6px; }
+    .brand-small > span:last-child {
+      background:linear-gradient(180deg,#fff6d7 0%,#e6bd70 32%,#9d692b 53%,#ffe6a5 72%,#c08a3e 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 2px 7px rgba(0,0,0,.55);
+    }
+    .brand-mark {
+      border-color:rgba(255,226,177,.76);
+      color:#f7dfac;
+      background:linear-gradient(145deg,rgba(255,235,195,.15),rgba(92,47,40,.10) 58%,rgba(0,0,0,.25));
+      box-shadow:0 0 0 1px rgba(255,222,167,.08),0 0 24px rgba(228,174,99,.15),inset 0 1px rgba(255,255,255,.3);
+    }
+    .rates-btn {
+      border-color:rgba(231,190,119,.55);
+      background:linear-gradient(135deg,rgba(255,236,196,.12),rgba(255,255,255,.025));
+      box-shadow:0 7px 22px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.14);
+      transition:transform .25s,border-color .25s,box-shadow .25s;
+    }
+    .rates-btn:active { transform:scale(.97); }
+    @media (hover:hover) {
+      .rates-btn:hover { transform:translateY(-2px);border-color:var(--gold-bright);box-shadow:0 8px 28px rgba(202,145,70,.17); }
+    }
+
+    .hero {
+      position:relative;
+      padding:58px 0 38px;
+      isolation:isolate;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      width:min(84vw,510px);
+      height:260px;
+      left:50%;top:26px;
+      transform:translateX(-50%);
+      border-radius:50%;
+      background:radial-gradient(ellipse,rgba(210,151,87,.13),rgba(123,31,52,.10) 38%,transparent 72%);
+      filter:blur(22px);
+      pointer-events:none;
+    }
+    .hero-logo { gap:16px;margin-bottom:18px; }
+    .hero-logo .brand-mark {
+      border-radius:19px;
+      border-color:rgba(255,229,185,.9);
+      box-shadow:0 0 0 1px rgba(255,218,161,.12),0 0 32px rgba(228,174,99,.20),inset 0 1px rgba(255,255,255,.34);
+    }
+    .hero-wordmark {
+      position:relative;
+      display:inline-block;
+      font:700 clamp(46px,10vw,70px)/.98 Georgia,"Times New Roman",serif;
+      letter-spacing:-2.7px;
+      background-size:100% 220%;
+      animation:goldMetalBreath 6.8s ease-in-out infinite;
+      isolation:isolate;
+    }
+    .hero-wordmark::after {
+      content:"SnapLab";
+      position:absolute;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      color:transparent;
+      -webkit-text-fill-color:transparent;
+      background:linear-gradient(108deg,transparent 39%,rgba(255,255,255,.96) 49%,rgba(255,226,165,.72) 52%,transparent 62%);
+      background-size:230% 100%;
+      background-position:100% 0;
+      -webkit-background-clip:text;
+      background-clip:text;
+      mix-blend-mode:screen;
+      animation:goldSweep 7.5s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    @keyframes goldSweep {
+      0%,56% { background-position:100% 0;opacity:0; }
+      62% { opacity:.95; }
+      76% { background-position:0% 0;opacity:0; }
+      100% { background-position:0% 0;opacity:0; }
+    }
+    @keyframes goldMetalBreath {
+      0%,100% { filter:drop-shadow(0 3px 7px rgba(0,0,0,.55)) drop-shadow(0 0 7px rgba(224,170,88,.13)); }
+      50% { filter:drop-shadow(0 3px 8px rgba(0,0,0,.5)) drop-shadow(0 0 16px rgba(255,205,119,.29)); }
+    }
+    .eyebrow {
+      color:#ddc7b4;
+      font-size:10px;
+      letter-spacing:.42em;
+      text-shadow:0 2px 10px rgba(0,0,0,.45);
+    }
+    .hero h1 {
+      margin:31px 0 10px;
+      font-size:clamp(38px,9vw,66px);
+      letter-spacing:-2.9px;
+      line-height:1.03;
+      text-shadow:0 8px 30px rgba(0,0,0,.38);
+    }
+    .hero h1 span {
+      background:linear-gradient(180deg,#fff7db 0%,#f1d28e 21%,#b77b35 43%,#fff0bd 58%,#d4a04f 77%,#fff1c9 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-stroke:.35px rgba(255,232,183,.48);
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(231,179,99,.15));
+    }
+    .hero p {
+      max-width:460px;
+      color:#d0c1c1;
+      font-size:15px;
+      letter-spacing:.01em;
+    }
+
+    .section-head { margin:8px 2px 17px; }
+    .section-head h2 {
+      font-size:21px;
+      letter-spacing:-.7px;
+      color:#fff8ec;
+      text-shadow:0 3px 18px rgba(0,0,0,.38);
+    }
+    .section-head p { color:#bca9a9; }
+
+    .camera-list { gap:18px; }
+    .camera-card {
+      border:1px solid rgba(223,171,124,.34);
+      border-radius:25px;
+      background:
+        linear-gradient(130deg,rgba(108,37,57,.46),rgba(31,12,22,.88) 50%,rgba(10,8,12,.97)),
+        radial-gradient(ellipse at 20% 0%,rgba(255,220,177,.10),transparent 48%);
+      box-shadow:0 18px 42px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.13),inset 0 -1px rgba(255,220,174,.045);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    .camera-card::before {
+      content:"";
+      position:absolute;inset:0;border-radius:inherit;padding:1px;
+      background:linear-gradient(135deg,rgba(255,239,200,.34),transparent 28%,rgba(187,111,77,.15) 64%,rgba(255,215,160,.20));
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;
+      pointer-events:none;opacity:.8;
+    }
+    .camera-card.is-open {
+      border-color:rgba(255,218,151,.92);
+      box-shadow:0 0 0 1px rgba(255,214,146,.16),0 0 22px rgba(225,166,89,.19),0 0 58px rgba(133,46,54,.20),0 24px 54px rgba(0,0,0,.48),inset 0 1px rgba(255,248,219,.22);
+    }
+    .envelope-visual {
+      height:155px;
+      border-radius:24px 24px 0 0;
+      background:
+        radial-gradient(ellipse at 50% 86%,rgba(255,207,137,.23),transparent 38%),
+        radial-gradient(ellipse at 50% 0%,rgba(131,48,63,.34),transparent 60%),
+        linear-gradient(145deg,#391322 0%,#1d0c17 56%,#0e0a10 100%);
+    }
+    .envelope-visual::before {
+      background:
+        linear-gradient(120deg,rgba(255,255,255,.105),transparent 24%,transparent 68%,rgba(0,0,0,.28)),
+        radial-gradient(ellipse at 50% 100%,rgba(239,177,104,.12),transparent 52%);
+    }
+    .envelope-visual::after {
+      content:"";
+      position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:radial-gradient(ellipse at 50% 95%,rgba(255,210,145,.20),transparent 44%);
+      opacity:.7;
+    }
+    .product-image {
+      z-index:4;
+      width:min(76%,300px);
+      height:160px;
+      bottom:9px;
+      filter:drop-shadow(0 15px 15px rgba(0,0,0,.72)) drop-shadow(0 0 10px rgba(245,194,128,.10));
+    }
+    .envelope-flap {
+      z-index:5;
+      border-top:1px solid rgba(255,223,174,.55);
+      background:linear-gradient(180deg,rgba(105,39,57,.97),rgba(31,11,21,.99));
+      filter:drop-shadow(0 -4px 10px rgba(233,174,112,.16));
+    }
+    .card-label {
+      min-height:82px;
+      padding:17px 19px 18px;
+      background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(0,0,0,.08));
+    }
+    .camera-brand {
+      color:#d9bb9e;
+      letter-spacing:.30em;
+      font-size:9px;
+    }
+    .camera-name {
+      color:#fff9f0;
+      font-size:clamp(20px,5.2vw,25px);
+      text-shadow:0 2px 12px rgba(0,0,0,.4);
+    }
+    .camera-variant {
+      display:inline-block;
+      color:#f0d6bd;
+      margin-top:5px;
+      padding:3px 9px;
+      border:1px solid rgba(236,195,147,.18);
+      border-radius:999px;
+      background:rgba(255,236,210,.07);
+    }
+    .expand-icon {
+      width:37px;height:37px;flex-basis:37px;
+      border-color:rgba(239,203,157,.42);
+      color:#f2d6a4;
+      background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(0,0,0,.18));
+      box-shadow:inset 0 1px rgba(255,255,255,.13),0 4px 12px rgba(0,0,0,.2);
+    }
+    .is-open .envelope-visual {
+      height:220px;
+      background:
+        radial-gradient(ellipse at 50% 82%,rgba(255,212,144,.34),transparent 37%),
+        radial-gradient(ellipse at 50% 0%,rgba(154,64,73,.34),transparent 58%),
+        linear-gradient(145deg,#4a1827,#1d0c17 58%,#0c090e);
+    }
+    .is-open .product-image {
+      width:min(86%,370px);
+      height:252px;
+      bottom:16px;
+      transform:translateX(-50%) scale(1.07) translateY(-7px);
+      filter:drop-shadow(0 22px 19px rgba(0,0,0,.72)) drop-shadow(0 0 20px rgba(255,203,125,.24));
+    }
+    .is-open .envelope-flap {
+      height:65px;
+      background:linear-gradient(180deg,rgba(139,65,68,.98),rgba(46,14,27,1));
+      border-top-color:rgba(255,226,174,.78);
+    }
+    .is-open .expand-icon {
+      border-color:#f4d18b;color:#ffe5ae;
+      box-shadow:0 0 18px rgba(233,183,104,.18),inset 0 1px rgba(255,255,255,.2);
+    }
+
+    .card-details { transition:grid-template-rows .5s cubic-bezier(.2,.75,.25,1); }
+    .details-content { padding:2px 19px 20px; }
+    .description { color:#d0bec0;font-size:12px;line-height:1.7; }
+    .spec-item {
+      border-color:rgba(232,194,151,.15);
+      border-radius:14px;
+      background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(0,0,0,.20));
+      box-shadow:inset 0 1px rgba(255,255,255,.055);
+    }
+    .spec-item svg { color:#e8c27f; }
+    .price-book-row { border-top-color:rgba(232,194,151,.22); }
+    .price-caption { color:#d4c0bd;letter-spacing:.06em;text-transform:uppercase;font-size:10px; }
+    .price-value {
+      background:linear-gradient(180deg,#fff0c2,#e7bb6c 48%,#a56c2b);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 2px 7px rgba(0,0,0,.35));
+    }
+    .book-btn {
+      position:relative;overflow:hidden;
+      background:linear-gradient(110deg,#f5dfa7 0%,#c99a50 38%,#f7e5b6 58%,#b57a35 100%);
+      color:#241309;
+      box-shadow:0 9px 24px rgba(176,122,53,.23),inset 0 1px rgba(255,255,255,.48),inset 0 -2px rgba(82,43,12,.14);
+      transition:transform .22s,box-shadow .22s,filter .22s;
+    }
+    .book-btn::after,.whatsapp-submit::after {
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 48%,transparent 65%);
+      transform:translateX(-130%);transition:transform .7s;
+    }
+    @media (hover:hover) {
+      .book-btn:hover { transform:translateY(-2px);box-shadow:0 12px 28px rgba(194,143,68,.32),inset 0 1px rgba(255,255,255,.5); }
+      .book-btn:hover::after,.whatsapp-submit:hover::after { transform:translateX(130%); }
+    }
+    .book-btn:active,.whatsapp-submit:active { transform:scale(.985); }
+
+    .booking-panel {
+      border-color:rgba(233,194,145,.23);
+      background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(0,0,0,.27));
+      box-shadow:inset 0 1px rgba(255,255,255,.07);
+      backdrop-filter:blur(12px);
+    }
+    .field label { color:#e9d4bd;letter-spacing:.025em; }
+    .field input,.field textarea {
+      border-color:rgba(235,202,164,.19);
+      background:rgba(8,6,9,.52);
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.18);
+    }
+    .field input:focus,.field textarea:focus {
+      border-color:rgba(245,211,151,.8);
+      box-shadow:0 0 0 3px rgba(228,179,103,.10),0 0 18px rgba(222,165,91,.10);
+    }
+    .estimate {
+      border:1px solid rgba(232,194,133,.16);
+      background:linear-gradient(120deg,rgba(222,173,99,.12),rgba(255,255,255,.025));
+    }
+    .estimate strong { color:#f3d18e; }
+    .whatsapp-submit {
+      position:relative;overflow:hidden;
+      border:1px solid rgba(140,255,192,.35);
+      background:linear-gradient(110deg,#1bd16d,#12a956 55%,#0b8d48);
+      color:#062b18;
+      box-shadow:0 9px 25px rgba(18,191,91,.19),inset 0 1px rgba(255,255,255,.27);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .whatsapp-submit:active { transform:scale(.985); }
+
+    .tagline {
+      position:relative;
+      padding:52px 0 10px;
+    }
+    .tagline::before {
+      content:"";
+      display:block;
+      width:min(150px,38%);
+      height:1px;
+      margin:0 auto 22px;
+      background:linear-gradient(90deg,transparent,rgba(239,196,130,.72),transparent);
+      box-shadow:0 0 13px rgba(225,172,95,.25);
+    }
+    .tagline h2 {
+      color:#fff8ed;
+      text-shadow:0 4px 18px rgba(0,0,0,.4);
+    }
+    .tagline h2 span {
+      background:linear-gradient(180deg,#fff0bd 0%,#d5a24f 45%,#fff0c2 70%,#a56c2a 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 3px 7px rgba(0,0,0,.4));
+    }
+    .social-btn {
+      border-color:rgba(232,193,142,.36);
+      background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(0,0,0,.22));
+      box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12);
+      transition:transform .25s,border-color .25s,box-shadow .25s;
+    }
+    @media (hover:hover) {
+      .social-btn:hover { transform:translateY(-3px);border-color:rgba(255,222,169,.8);box-shadow:0 10px 24px rgba(194,139,70,.14); }
+    }
+    .tagline p { color:#c9b7b5; }
+    .footer { color:#907b7e;letter-spacing:.06em; }
+
+    .modal-backdrop {
+      background:rgba(7,4,7,.78);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+    }
+    .modal {
+      border-color:rgba(238,197,136,.36);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(153,67,67,.25),transparent 55%),
+        linear-gradient(145deg,#351321,#160b12 70%,#0d090e);
+      box-shadow:0 30px 100px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.10);
+    }
+    .modal-head h3 {
+      background:linear-gradient(180deg,#fff1c6,#d6a451 55%,#fff0bf);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .rate-line { border-bottom-color:rgba(231,190,135,.15); }
+    .rate-line strong { color:#f1ce8b; }
+
+    @media (min-width:700px) {
+      .page { padding-top:30px; }
+      .hero { padding-top:66px;padding-bottom:46px; }
+      .envelope-visual { height:178px; }
+      .is-open .envelope-visual { height:258px; }
+      .is-open .product-image { height:292px; }
+      .camera-list { gap:20px; }
+    }
+    @media (max-width:390px) {
+      .page { width:calc(100% - 24px); }
+      .hero { padding-top:42px; }
+      .hero-wordmark { letter-spacing:-2px; }
+      .hero h1 { letter-spacing:-2px; }
+      .envelope-visual { height:136px; }
+      .is-open .envelope-visual { height:190px; }
+      .is-open .product-image { height:220px; }
+      .card-label { padding:15px 14px; }
+      .details-content { padding-left:14px;padding-right:14px; }
+      .price-book-row { align-items:flex-start;flex-direction:column; }
+      .book-btn { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-wordmark,.hero-wordmark::after { animation:none!important; }
+    }
+
+
+    /* =========================================================
+       SNAPLAB — MIDNIGHT SAPPHIRE / PLATINUM EDITION
+       Alternative premium palette: deep navy, sapphire and silver.
+       Existing layout, animations and booking logic are preserved.
+    ========================================================= */
+    :root {
+      --bg: #070D18;
+      --wine: #0C1930;
+      --wine-2: #142C50;
+      --gold: #B9D8F5;
+      --gold-bright: #F1F8FF;
+      --text: #F5F8FC;
+      --muted: #AEBED2;
+      --line: rgba(157, 193, 232, .23);
+      --gold-shadow: rgba(45, 113, 190, .25);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% -8%, rgba(73, 132, 204, .24), transparent 32rem),
+        radial-gradient(ellipse at 0% 20%, rgba(20, 63, 119, .36), transparent 34rem),
+        radial-gradient(ellipse at 100% 48%, rgba(31, 92, 153, .19), transparent 31rem),
+        radial-gradient(ellipse at 50% 100%, rgba(17, 49, 91, .28), transparent 36rem),
+        linear-gradient(148deg, #101F38 0%, #091322 48%, #050911 100%);
+      background-attachment: fixed;
+    }
+    body::before, body::after {
+      border-color: rgba(173, 207, 242, .09);
+      box-shadow: inset 0 0 85px rgba(255,255,255,.025), 0 0 100px rgba(40,103,174,.12);
+    }
+
+    .topbar {
+      border-color: rgba(173, 207, 242, .16);
+      background: linear-gradient(120deg,rgba(190,220,255,.09),rgba(255,255,255,.018));
+      box-shadow: 0 12px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.11);
+    }
+    .brand-small { color:#D8E9FA; }
+    .brand-small > span:last-child {
+      background: linear-gradient(180deg,#FFFFFF 0%,#DCEBFA 28%,#8FAECC 52%,#F4FAFF 73%,#AFC9E4 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 2px 7px rgba(0,0,0,.55);
+    }
+    .brand-mark {
+      border-color:rgba(213,234,255,.78);
+      color:#E4F2FF;
+      background:linear-gradient(145deg,rgba(215,237,255,.16),rgba(46,86,132,.14) 58%,rgba(0,0,0,.25));
+      box-shadow:0 0 0 1px rgba(194,224,255,.08),0 0 24px rgba(88,151,218,.17),inset 0 1px rgba(255,255,255,.3);
+    }
+    .rates-btn {
+      border-color:rgba(157,197,239,.48);
+      background:linear-gradient(135deg,rgba(197,224,255,.13),rgba(255,255,255,.025));
+    }
+    @media (hover:hover) {
+      .rates-btn:hover { border-color:#EAF5FF;box-shadow:0 8px 28px rgba(80,145,215,.20); }
+    }
+
+    .hero::before {
+      background:radial-gradient(ellipse,rgba(91,155,220,.18),rgba(35,83,145,.11) 38%,transparent 72%);
+    }
+    .hero-logo .brand-mark {
+      border-color:rgba(218,237,255,.9);
+      box-shadow:0 0 0 1px rgba(194,224,255,.12),0 0 32px rgba(89,153,220,.22),inset 0 1px rgba(255,255,255,.34);
+    }
+    .hero-wordmark {
+      background-image:linear-gradient(180deg,#FFFFFF 0%,#DCEBFA 20%,#8EAFCF 42%,#F8FCFF 57%,#A7C6E5 76%,#F1F8FF 100%);
+    }
+    .hero-wordmark::after {
+      background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,0) 42%,rgba(255,255,255,.88) 49%,rgba(190,224,255,.28) 53%,transparent 62%);
+    }
+    @keyframes goldMetalBreath {
+      0%,100% { filter:drop-shadow(0 3px 7px rgba(0,0,0,.55)) drop-shadow(0 0 7px rgba(108,164,220,.15)); }
+      50% { filter:drop-shadow(0 3px 8px rgba(0,0,0,.5)) drop-shadow(0 0 17px rgba(151,202,255,.31)); }
+    }
+    .eyebrow { color:#B9CDE3; }
+    .hero h1 span {
+      background:linear-gradient(180deg,#FFFFFF 0%,#DCEBFA 22%,#91B6DA 44%,#F5FAFF 59%,#A8C9E9 78%,#F1F8FF 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-stroke:.35px rgba(224,240,255,.48);
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(105,166,226,.18));
+    }
+    .section-head h2 { color:#F4F8FE; }
+
+    .camera-card {
+      border-color:rgba(139,181,226,.34);
+      background:
+        linear-gradient(130deg,rgba(30,67,111,.58),rgba(11,24,43,.91) 50%,rgba(5,10,18,.98)),
+        radial-gradient(ellipse at 20% 0%,rgba(203,229,255,.10),transparent 48%);
+      box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.13),inset 0 -1px rgba(201,228,255,.05);
+    }
+    .camera-card::before {
+      background:linear-gradient(135deg,rgba(224,241,255,.36),transparent 28%,rgba(92,145,201,.17) 64%,rgba(190,221,252,.23));
+    }
+    .camera-card.is-open {
+      border-color:rgba(190,222,255,.94);
+      box-shadow:0 0 0 1px rgba(177,214,251,.17),0 0 23px rgba(75,145,214,.23),0 0 58px rgba(29,79,139,.24),0 24px 54px rgba(0,0,0,.5),inset 0 1px rgba(240,248,255,.23);
+    }
+    .envelope-visual {
+      background:
+        radial-gradient(ellipse at 50% 86%,rgba(125,183,238,.25),transparent 38%),
+        radial-gradient(ellipse at 50% 0%,rgba(58,106,162,.36),transparent 60%),
+        linear-gradient(145deg,#1C3A61 0%,#10233D 56%,#091321 100%);
+    }
+    .envelope-visual::before {
+      background:
+        linear-gradient(120deg,rgba(255,255,255,.12),transparent 24%,transparent 68%,rgba(0,0,0,.30)),
+        radial-gradient(ellipse at 50% 100%,rgba(160,207,251,.14),transparent 52%);
+    }
+    .envelope-visual::after {
+      background:radial-gradient(ellipse at 50% 95%,rgba(177,216,252,.22),transparent 44%);
+    }
+    .product-image {
+      filter:drop-shadow(0 15px 15px rgba(0,0,0,.74)) drop-shadow(0 0 10px rgba(169,211,251,.12));
+    }
+    .envelope-flap {
+      border-top-color:rgba(190,221,252,.58);
+      background:linear-gradient(180deg,rgba(35,75,119,.98),rgba(11,25,44,.99));
+      filter:drop-shadow(0 -4px 10px rgba(112,172,228,.17));
+    }
+    .camera-brand { color:#B7CDE4; }
+    .camera-name { color:#F5F9FF; }
+    .camera-variant {
+      color:#D6E8F9;
+      border-color:rgba(181,214,247,.20);
+      background:rgba(205,230,255,.07);
+    }
+    .expand-icon {
+      border-color:rgba(177,211,246,.45);
+      color:#D9ECFF;
+      background:linear-gradient(145deg,rgba(220,239,255,.12),rgba(0,0,0,.20));
+    }
+    .is-open .envelope-visual {
+      background:
+        radial-gradient(ellipse at 50% 82%,rgba(154,207,255,.36),transparent 37%),
+        radial-gradient(ellipse at 50% 0%,rgba(71,126,184,.40),transparent 58%),
+        linear-gradient(145deg,#28517D,#10233D 58%,#08111F);
+    }
+    .is-open .product-image {
+      filter:drop-shadow(0 22px 19px rgba(0,0,0,.74)) drop-shadow(0 0 20px rgba(159,208,255,.27));
+    }
+    .is-open .envelope-flap {
+      background:linear-gradient(180deg,rgba(56,103,151,.98),rgba(17,39,65,1));
+      border-top-color:rgba(211,234,255,.82);
+    }
+    .is-open .expand-icon {
+      border-color:#D7EBFF;color:#F2F9FF;
+      box-shadow:0 0 18px rgba(112,177,235,.20),inset 0 1px rgba(255,255,255,.2);
+    }
+
+    .spec-item {
+      border-color:rgba(162,199,235,.17);
+      background:linear-gradient(135deg,rgba(200,226,255,.07),rgba(0,0,0,.22));
+    }
+    .spec-item svg { color:#AFCFEB; }
+    .price-book-row { border-top-color:rgba(163,201,239,.23); }
+    .price-caption { color:#B9CBE0; }
+    .price-value {
+      background:linear-gradient(180deg,#FFFFFF,#C8E1F8 48%,#7FA8D0);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 2px 7px rgba(0,0,0,.35));
+    }
+    .book-btn {
+      background:linear-gradient(110deg,#F0F7FF 0%,#AFCBE8 38%,#EAF5FF 58%,#7D9FBE 100%);
+      color:#10243B;
+      box-shadow:0 9px 24px rgba(87,145,202,.24),inset 0 1px rgba(255,255,255,.58),inset 0 -2px rgba(31,62,91,.14);
+    }
+    @media (hover:hover) {
+      .book-btn:hover { box-shadow:0 12px 28px rgba(94,158,220,.34),inset 0 1px rgba(255,255,255,.6); }
+    }
+
+    .booking-panel {
+      border-color:rgba(163,202,241,.24);
+      background:linear-gradient(145deg,rgba(197,224,255,.07),rgba(0,0,0,.29));
+    }
+    .field label { color:#D3E4F5; }
+    .field input,.field textarea {
+      border-color:rgba(166,203,240,.20);
+      background:rgba(5,12,22,.58);
+    }
+    .field input:focus,.field textarea:focus {
+      border-color:rgba(181,218,255,.82);
+      box-shadow:0 0 0 3px rgba(105,166,226,.12),0 0 18px rgba(105,166,226,.12);
+    }
+    .estimate {
+      border-color:rgba(160,201,242,.18);
+      background:linear-gradient(120deg,rgba(87,145,202,.14),rgba(255,255,255,.025));
+    }
+    .estimate strong { color:#D3E9FF; }
+
+    .tagline::before {
+      background:linear-gradient(90deg,transparent,rgba(178,215,250,.78),transparent);
+      box-shadow:0 0 13px rgba(104,167,226,.28);
+    }
+    .tagline h2 { color:#F4F8FE; }
+    .tagline h2 span {
+      background:linear-gradient(180deg,#FFFFFF 0%,#C6DDF3 45%,#F4FAFF 70%,#86A9CB 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 3px 7px rgba(0,0,0,.4));
+    }
+    .social-btn {
+      border-color:rgba(159,198,237,.39);
+      background:linear-gradient(145deg,rgba(204,229,255,.10),rgba(0,0,0,.24));
+    }
+    @media (hover:hover) {
+      .social-btn:hover { border-color:rgba(220,239,255,.88);box-shadow:0 10px 24px rgba(75,142,207,.17); }
+    }
+
+    .modal {
+      border-color:rgba(166,205,246,.39);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(50,102,158,.29),transparent 55%),
+        linear-gradient(145deg,#173354,#0B192B 70%,#070E18);
+      box-shadow:0 30px 100px rgba(0,0,0,.70),inset 0 1px rgba(255,255,255,.11);
+    }
+    .modal-head h3 {
+      background:linear-gradient(180deg,#FFFFFF,#C6DDF3 55%,#F1F8FF);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .rate-line { border-bottom-color:rgba(163,201,239,.17); }
+    .rate-line strong { color:#D4E9FC; }
+
+    @media (prefers-reduced-motion:reduce) {
+      .hero-wordmark,.hero-wordmark::after { animation:none!important; }
+    }
+
+
+    /* Product photo plate: clean studio presentation for sourced product images */
+    .product-image {
+      background: linear-gradient(145deg, #f8fafc 0%, #e9eef4 100%);
+      border: 1px solid rgba(222, 237, 251, .78);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 24px rgba(0,0,0,.34), 0 0 18px rgba(138,190,238,.12);
+      object-fit: contain;
+      object-position: center;
+    }
+    .is-open .product-image {
+      border-radius: 17px;
+      box-shadow: 0 18px 30px rgba(0,0,0,.42), 0 0 25px rgba(159,208,255,.18);
+    }
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand-small">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="3" y="3" width="42" height="42" rx="12" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2"/><path d="M24 10v10m0 8v10M10 24h10m8 0h10M14 14l7 7m6 6 7 7m0-20-7 7m-6 6-7 7" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <span>SnapLab</span>
+      </div>
+      <button class="rates-btn" type="button" id="openRates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 13.5 13 21l-10-10V3h8l9.5 9.5a.7.7 0 0 1 0 1Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>
+        Rates
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="3" y="3" width="42" height="42" rx="12" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2"/><path d="M24 10v10m0 8v10M10 24h10m8 0h10M14 14l7 7m6 6 7 7m0-20-7 7m-6 6-7 7" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <span class="hero-wordmark gold-metal">SnapLab</span>
+      </div>
+      <div class="eyebrow">Camera rental &amp; availability</div>
+      <h1>Pick a <span>camera.</span></h1>
+      <p>Find your perfect camera. Capture your moment.</p>
+    </section>
+
+    <section aria-labelledby="cameraTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="cameraTitle">Explore our cameras</h2>
+          <p>Tap a camera to reveal the details.</p>
+        </div>
+      </div>
+      <div class="camera-list" id="cameraList"></div>
+    </section>
+
+    <section class="tagline">
+      <h2>Rent with us. <span>Keep the moment.</span></h2>
+      <div class="socials">
+        <a class="social-btn" id="instagramLink" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-btn" id="tiktokLink" href="#" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a5 5 0 0 1-3.8-4.3V2h-3.4v13.7a2.9 2.9 0 1 1-2.9-2.9c.2 0 .4 0 .6.1V9.4a6.3 6.3 0 1 0 5.7 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V7a5 5 0 0 1-1-.3Z"/></svg>
+        </a>
+      </div>
+      <p id="locationText">@SnapLab &nbsp;·&nbsp; Segamat &nbsp;·&nbsp; Labis &nbsp;·&nbsp; Jementah</p>
+    </section>
+    <footer class="footer">© <span id="year"></span> SnapLab. All rights reserved.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="ratesModal" role="dialog" aria-modal="true" aria-labelledby="ratesTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="ratesTitle">Camera rental rates</h3>
+        <button class="close-modal" id="closeRates" type="button" aria-label="Close rates">&times;</button>
+      </div>
+      <div id="ratesList"></div>
+      <p class="modal-note">Prices shown are sample configuration values. Please confirm the final rental price and camera availability with SnapLab through WhatsApp.</p>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       SNAPLAB BUSINESS CONFIGURATION
+       Replace the sample phone number, links, image paths and
+       prices with your actual business information.
+    ========================================================= */
+    const CONFIG = {
+      businessName: "SnapLab",
+      whatsappNumber: "60123456789", // International format, digits only. Replace this.
+      instagramURL: "https://instagram.com/", // Replace with SnapLab profile.
+      tiktokURL: "https://www.tiktok.com/", // Replace with SnapLab profile.
+      location: "Segamat · Labis · Jementah",
+      currency: "RM",
+      cameras: [
+        {
+          id: "canon-r10",
+          brand: "CANON",
+          model: "R10",
+          variant: "",
+          image: "https://www.cameraland.nl/media/catalog/product/cache/1/image/1800x/040ec09b1e35df139433887a97daa66f/1/6/1653354913_img_1760264_1_2.jpg",
+          pricePerDay: 80,
+          description: "A versatile mirrorless camera for everyday photography, travel and content creation.",
+          specifications: [
+            ["camera", "24.2 MP", "APS-C sensor"],
+            ["video", "4K", "Video recording"],
+            ["screen", "Vari-angle", "LCD screen"],
+            ["connect", "Wi-Fi", "Wireless connectivity"]
+          ]
+        },
+        {
+          id: "canon-r50-black",
+          brand: "CANON",
+          model: "R50",
+          variant: "Black",
+          image: "https://www.cameraworld.co.uk/media/catalog/product/c/a/canoneosr501_copy.jpg",
+          pricePerDay: 90,
+          description: "A compact mirrorless camera suited to portraits, travel, vlogging and everyday content.",
+          specifications: [
+            ["camera", "24.2 MP", "APS-C sensor"],
+            ["video", "4K 30p", "Video recording"],
+            ["screen", "Vari-angle", "LCD screen"],
+            ["connect", "Wi-Fi / BT", "Wireless connectivity"]
+          ]
+        },
+        {
+          id: "canon-r50-brown",
+          brand: "CANON",
+          model: "R50",
+          variant: "Brown",
+          image: "https://m.media-amazon.com/images/I/617CGPWMghL.jpg",
+          pricePerDay: 90,
+          description: "The R50 in a distinctive brown finish, ideal for customers who want the same compact camera in a different look.",
+          specifications: [
+            ["camera", "24.2 MP", "APS-C sensor"],
+            ["video", "4K 30p", "Video recording"],
+            ["screen", "Vari-angle", "LCD screen"],
+            ["connect", "Wi-Fi / BT", "Wireless connectivity"]
+          ]
+        },
+        {
+          id: "canon-m50-mark-ii",
+          brand: "CANON",
+          model: "M50 Mark II",
+          variant: "",
+          image: "https://www.canon.com.mx/datacenter/image/resize-center/800x800/imagenesproducto/fichero/4934_EOS_MARK_II_02.jpg/",
+          pricePerDay: 70,
+          description: "A compact interchangeable-lens camera for photography, streaming and casual video creation.",
+          specifications: [
+            ["camera", "24.1 MP", "APS-C sensor"],
+            ["video", "4K", "Video recording"],
+            ["screen", "Vari-angle", "Touchscreen LCD"],
+            ["connect", "Wi-Fi", "Wireless connectivity"]
+          ]
+        },
+        {
+          id: "dji-osmo-pocket-3",
+          brand: "DJI",
+          model: "Osmo Pocket 3",
+          variant: "",
+          image: "https://d1auy89oi7zwzb.cloudfront.net/media/catalog/product/23c81738-4b49-4dd4-884d-c6a54e23ac94",
+          pricePerDay: 65,
+          description: "A pocket-sized handheld camera with stabilisation for smooth travel videos and vlogs.",
+          specifications: [
+            ["camera", "1-inch", "CMOS sensor"],
+            ["video", "4K 120fps", "Video recording"],
+            ["screen", "Rotatable", "Touchscreen"],
+            ["connect", "3-axis", "Mechanical stabilisation"]
+          ]
+        },
+        {
+          id: "dji-osmo-nano",
+          brand: "DJI",
+          model: "Osmo Nano",
+          variant: "",
+          image: "https://www.system5.jp/cdn/shop/files/N_1212335p3_2452_1995x1995.jpg?v=1758631230",
+          pricePerDay: 50,
+          description: "A compact action camera option for hands-free moments and lightweight everyday recording.",
+          specifications: [
+            ["camera", "Compact", "Portable camera"],
+            ["video", "4K*", "Video recording"],
+            ["screen", "Compact", "Display system"],
+            ["connect", "Wireless", "Connectivity"]
+          ]
+        }
+      ]
+    };
+
+    const ICONS = {
+      camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h3l1.5-2h7L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="4"/></svg>',
+      video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3v10l-6-3"/></svg>',
+      screen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3.5" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3.5V21"/></svg>',
+      connect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8.8a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0m-11 3.4a5.5 5.5 0 0 1 8 0M12 19h.01"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.52 14.95L2.2 22l5.2-1.36A9.95 9.95 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.08.81.82-3-.2-.31A8.1 8.1 0 1 1 12.04 20.1Zm4.45-6.07c-.24-.12-1.45-.72-1.67-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.2-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.15 1.53.09.47-.07 1.45-.59 1.65-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.47-.28Z"/></svg>'
+    };
+
+    let expandedCameraId = null;
+    let bookingCameraId = null;
+
+    const cameraList = document.getElementById("cameraList");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    function cameraTitle(camera) {
+      return `${camera.brand} ${camera.model}${camera.variant ? " " + camera.variant : ""}`;
+    }
+
+    function renderCameras() {
+      cameraList.innerHTML = CONFIG.cameras.map(camera => `
+        <article class="camera-card" id="card-${escapeHTML(camera.id)}" data-camera-id="${escapeHTML(camera.id)}">
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="details-${escapeHTML(camera.id)}" data-toggle="${escapeHTML(camera.id)}">
+            <div class="envelope-visual">
+              <img class="product-image" src="${escapeHTML(camera.image)}" alt="${escapeHTML(cameraTitle(camera))}" loading="lazy">
+              <div class="image-fallback" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="m16 13 3-5h10l3 5"/><circle cx="24" cy="26.5" r="8"/><circle cx="24" cy="26.5" r="3"/></svg>
+                <span>Add product photo</span>
+              </div>
+              <div class="envelope-flap"></div>
+            </div>
+            <div class="card-label">
+              <div>
+                <span class="camera-brand">${escapeHTML(camera.brand)}</span>
+                <span class="camera-name">${escapeHTML(camera.model)}</span>
+                ${camera.variant ? `<span class="camera-variant">${escapeHTML(camera.variant)}</span>` : ""}
+              </div>
+              <span class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </button>
+          <div class="card-details" id="details-${escapeHTML(camera.id)}">
+            <div class="card-details-inner">
+              <div class="details-content">
+                <p class="description">${escapeHTML(camera.description)}</p>
+                <div class="spec-grid">
+                  ${camera.specifications.map(spec => `
+                    <div class="spec-item">${ICONS[spec[0]] || ICONS.camera}<span><strong>${escapeHTML(spec[1])}</strong><br>${escapeHTML(spec[2])}</span></div>
+                  `).join("")}
+                </div>
+                <div class="price-book-row">
+                  <div><div class="price-caption">Rental rate</div><div class="price-value">${CONFIG.currency} ${Number(camera.pricePerDay).toFixed(0)} <small>/ day</small></div></div>
+                  <button class="book-btn" type="button" data-book="${escapeHTML(camera.id)}">BOOK THIS CAMERA</button>
+                </div>
+                <div class="booking-panel" id="booking-${escapeHTML(camera.id)}">
+                  <div class="form-grid">
+                    <div class="field full"><label for="name-${escapeHTML(camera.id)}">Your name</label><input id="name-${escapeHTML(camera.id)}" type="text" autocomplete="name" placeholder="Enter your name"></div>
+                    <div class="field"><label for="start-${escapeHTML(camera.id)}">Rental date</label><input id="start-${escapeHTML(camera.id)}" type="date"></div>
+                    <div class="field"><label for="end-${escapeHTML(camera.id)}">Return date</label><input id="end-${escapeHTML(camera.id)}" type="date"></div>
+                    <div class="field full"><label for="notes-${escapeHTML(camera.id)}">Additional notes (optional)</label><textarea id="notes-${escapeHTML(camera.id)}" placeholder="Any requests or questions?"></textarea></div>
+                  </div>
+                  <div class="estimate"><span id="duration-${escapeHTML(camera.id)}">Choose rental and return dates</span><strong id="total-${escapeHTML(camera.id)}">${CONFIG.currency} 0</strong></div>
+                  <button class="whatsapp-submit" type="button" data-whatsapp="${escapeHTML(camera.id)}">${ICONS.whatsapp}<span>Continue to WhatsApp</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      cameraList.querySelectorAll(".product-image").forEach(img => {
+        img.addEventListener("error", () => {
+          img.style.display = "none";
+          const fallback = img.parentElement.querySelector(".image-fallback");
+          if (fallback) fallback.style.display = "flex";
+        }, { once: true });
+      });
+    }
+
+    function toggleCamera(id) {
+      const previous = expandedCameraId;
+      expandedCameraId = previous === id ? null : id;
+      if (bookingCameraId && bookingCameraId !== expandedCameraId) bookingCameraId = null;
+
+      CONFIG.cameras.forEach(camera => {
+        const card = document.getElementById(`card-${camera.id}`);
+        const toggle = card.querySelector(".card-toggle");
+        const isOpen = camera.id === expandedCameraId;
+        card.classList.toggle("is-open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        const panel = document.getElementById(`booking-${camera.id}`);
+        if (!isOpen) panel.classList.remove("show");
+      });
+
+      if (expandedCameraId) {
+        requestAnimationFrame(() => {
+          document.getElementById(`card-${expandedCameraId}`).scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+    }
+
+    function startBooking(id) {
+      if (expandedCameraId !== id) toggleCamera(id);
+      bookingCameraId = id;
+      const panel = document.getElementById(`booking-${id}`);
+      panel.classList.add("show");
+      setMinimumDates(id);
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      updateEstimate(id);
+    }
+
+    function setMinimumDates(id) {
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const start = document.getElementById(`start-${id}`);
+      const end = document.getElementById(`end-${id}`);
+      start.min = localToday;
+      end.min = start.value || localToday;
+    }
+
+    function rentalDays(startValue, endValue) {
+      if (!startValue || !endValue) return 0;
+      const start = new Date(`${startValue}T00:00:00`);
+      const end = new Date(`${endValue}T00:00:00`);
+      return Math.floor((end - start) / 86400000) + 1;
+    }
+
+    function updateEstimate(id) {
+      const camera = CONFIG.cameras.find(item => item.id === id);
+      const start = document.getElementById(`start-${id}`).value;
+      const end = document.getElementById(`end-${id}`).value;
+      const days = rentalDays(start, end);
+      const valid = days > 0;
+      document.getElementById(`duration-${id}`).textContent = valid
+        ? `${days} rental day${days === 1 ? "" : "s"}`
+        : "Choose rental and return dates";
+      document.getElementById(`total-${id}`).textContent = `${CONFIG.currency} ${valid ? days * camera.pricePerDay : 0}`;
+      document.getElementById(`end-${id}`).min = start || document.getElementById(`end-${id}`).min;
+      return { days, start, end, total: days * camera.pricePerDay };
+    }
+
+    function openWhatsApp(id) {
+      const camera = CONFIG.cameras.find(item => item.id === id);
+      const name = document.getElementById(`name-${id}`).value.trim();
+      const notes = document.getElementById(`notes-${id}`).value.trim();
+      const estimate = updateEstimate(id);
+
+      if (!estimate.start || !estimate.end) {
+        alert("Please select both rental and return dates.");
+        return;
+      }
+      if (new Date(`${estimate.end}T00:00:00`) < new Date(`${estimate.start}T00:00:00`)) {
+        alert("Return date cannot be earlier than the rental date.");
+        return;
+      }
+      if (estimate.days < 1) {
+        alert("Please select valid rental dates.");
+        return;
+      }
+      if (!CONFIG.whatsappNumber || CONFIG.whatsappNumber === "60123456789") {
+        alert("Please add your actual WhatsApp business number in the CONFIG section before using the booking button.");
+        return;
+      }
+
+      const message = [
+        `Hello ${CONFIG.businessName}, I would like to enquire about a camera rental.`,
+        "",
+        "BOOKING DETAILS",
+        `Camera: ${cameraTitle(camera)}`,
+        `Rental rate: ${CONFIG.currency} ${camera.pricePerDay} / day`,
+        `Rental date: ${estimate.start}`,
+        `Return date: ${estimate.end}`,
+        `Duration: ${estimate.days} day${estimate.days === 1 ? "" : "s"}`,
+        `Estimated total: ${CONFIG.currency} ${estimate.total}`,
+        "",
+        "CUSTOMER DETAILS",
+        `Name: ${name || "Not provided"}`,
+        `Additional notes: ${notes || "None"}`,
+        "",
+        "Please confirm camera availability and the final rental details. Thank you."
+      ].join("\n");
+
+      const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    }
+
+    function renderRates() {
+      document.getElementById("ratesList").innerHTML = CONFIG.cameras.map(camera => `
+        <div class="rate-line"><span>${escapeHTML(cameraTitle(camera))}</span><strong>${CONFIG.currency} ${Number(camera.pricePerDay).toFixed(0)} / day</strong></div>
+      `).join("");
+    }
+
+    function openRates() {
+      renderRates();
+      document.getElementById("ratesModal").classList.add("show");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeRates").focus();
+    }
+    function closeRates() {
+      document.getElementById("ratesModal").classList.remove("show");
+      document.body.style.overflow = "";
+      document.getElementById("openRates").focus();
+    }
+
+    cameraList.addEventListener("click", event => {
+      const toggle = event.target.closest("[data-toggle]");
+      const book = event.target.closest("[data-book]");
+      const whatsapp = event.target.closest("[data-whatsapp]");
+      if (toggle) toggleCamera(toggle.dataset.toggle);
+      if (book) startBooking(book.dataset.book);
+      if (whatsapp) openWhatsApp(whatsapp.dataset.whatsapp);
+    });
+
+    cameraList.addEventListener("change", event => {
+      const id = event.target.id.match(/^(start|end)-(.+)$/)?.[2];
+      if (id) updateEstimate(id);
+    });
+
+    document.getElementById("openRates").addEventListener("click", openRates);
+    document.getElementById("closeRates").addEventListener("click", closeRates);
+    document.getElementById("ratesModal").addEventListener("click", event => {
+      if (event.target.id === "ratesModal") closeRates();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && document.getElementById("ratesModal").classList.contains("show")) closeRates();
+    });
+
+    document.getElementById("instagramLink").href = CONFIG.instagramURL;
+    document.getElementById("tiktokLink").href = CONFIG.tiktokURL;
+    document.getElementById("locationText").textContent = `@SnapLab · ${CONFIG.location}`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderCameras();
+  </script>
+</body>
+</html>
